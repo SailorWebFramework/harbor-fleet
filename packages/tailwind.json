@@ -1,0 +1,53 @@
+{
+  "name": "tailwind",
+  "version": "1.0.0",
+  "description": "Tailwind CSS utility framework with type-safe Swift API via Fleet-Tailwind",
+  "spm": {
+    "url": "https://github.com/SailorWebFramework/Fleet-Tailwind.git",
+    "requirement": {
+      "branch": "feature-fin"
+    },
+    "products": [
+      {
+        "name": "FleetTailwind",
+        "targets": ["Web"]
+      }
+    ]
+  },
+  "head": [
+    {
+      "tag": "link",
+      "attrs": {
+        "rel": "stylesheet",
+        "href": "/tailwind.css"
+      }
+    }
+  ],
+  "tooling": {
+    "binary": {
+      "name": "tailwindcss",
+      "version": "3.4.1",
+      "download": {
+        "darwin-arm64": "https://github.com/nicolo-ribaudo/tailwindcss/releases/download/v3.4.1-simd/tailwindcss-macos-arm64",
+        "darwin-x64": "https://github.com/nicolo-ribaudo/tailwindcss/releases/download/v3.4.1-simd/tailwindcss-macos-x64",
+        "linux-x64": "https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.1/tailwindcss-linux-x64"
+      }
+    },
+    "config": {
+      "content": ["./.tailwind-classes.txt"],
+      "theme": { "extend": {} },
+      "plugins": []
+    },
+    "dev": {
+      "prebuild": "strings ${WASM_OUTPUT} > .tailwind-classes.txt",
+      "command": "tailwindcss -i input.css -o serve/tailwind.css --watch"
+    },
+    "build": {
+      "prebuild": "strings ${WASM_OUTPUT} > .tailwind-classes.txt",
+      "command": "tailwindcss -i input.css -o build/tailwind.css --minify"
+    }
+  },
+  "files": {
+    "input.css": "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n"
+  }
+}
