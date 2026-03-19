@@ -1,46 +1,16 @@
 # Harbor Fleet
 
-Package registry for the [Harbor CLI](https://github.com/bitesomthing/harbor). Contains definitions for installable packages in Sailor/Harbor web projects.
-
-## Usage
-
-```bash
-harbor install tailwind
-```
+Package registry for the [Harbor CLI](https://github.com/SailorWebFramework/Harbor-CLI). Each package definition tells Harbor how to install, configure, and run tooling for a given dependency.
 
 ## Adding a Package
 
-1. Create a JSON file in `packages/` following the schema below
-2. Add an entry to `registry.json`
-3. Submit a PR
+Create a JSON file in `packages/` following the schema, then add an entry to `registry.json`.
 
 ## Package Schema
 
-```json
-{
-  "name": "package-name",
-  "version": "1.0.0",
-  "description": "What this package does",
-  "spm": {
-    "url": "https://github.com/org/repo.git",
-    "requirement": { "from": "1.0.0" },
-    "products": [
-      { "name": "ProductName", "targets": ["Web"] }
-    ]
-  },
-  "head": [
-    { "tag": "link", "attrs": { "rel": "stylesheet", "href": "/style.css" } }
-  ],
-  "tooling": {
-    "binary": { "name": "tool", "version": "1.0", "download": {} },
-    "dev": { "command": "tool --watch" },
-    "build": { "command": "tool --minify" }
-  }
-}
-```
-
-## Available Packages
-
-| Package | Description |
-|---------|-------------|
-| `tailwind` | Tailwind CSS with type-safe Swift API via Fleet-Tailwind |
+| Field | Description |
+|-------|-------------|
+| `name` | Package identifier used with `harbor install <name>` |
+| `spm` | Swift Package Manager dependency info (url, version, target) |
+| `head` | HTML `<head>` entries to inject at build/serve time |
+| `tooling` | Optional CLI tooling to run alongside dev server |

@@ -1,10 +1,9 @@
 {
-  "version": 1,
-  "packages": [
-    {
-      "name": "tailwind",
+  "version": "1.0.0",
+  "packages": {
+    "tailwind": {
       "description": "Tailwind CSS utility framework with type-safe Swift API",
       "file": "packages/tailwind.json"
     }
-  ]
+  }
 }
